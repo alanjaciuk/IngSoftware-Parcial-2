@@ -30,8 +30,8 @@ public class RevendedoraTest {
     @Before
     public void setUp() {
 
-        revCuenta = new Revendedora(1, "Ana Corina", 9000.0);
-        rev3 = new Revendedora(3, "Revendedora Aux");
+        revCuenta = new Revendedora(1, 9000.0);
+        rev3 = new Revendedora(3, 0.0);
     }
 
     @After
@@ -70,7 +70,7 @@ public class RevendedoraTest {
         Revendedora temporal = null;
         assertNull(temporal);
 
-        Revendedora rev2 = new Revendedora(2, "Maria Beln", 5000.0);
+        Revendedora rev2 = new Revendedora(2, 5000.0);
 
         revCuenta.transferirDinero(rev2, 3000.0);
 
@@ -82,4 +82,29 @@ public class RevendedoraTest {
         fail("Este test fallo");
     }
 
+    @Test
+    public void testDolarMEP1() {
+
+        double resultado = revCuenta.convertirMoneda("1300");
+
+        assertEquals(6.923, resultado, 0.01);
+    }
+
+    @Test
+    public void testDolarMEP2() {
+
+        revCuenta.convertirMoneda("1300 U$S");
+    }
+
+    @Test
+    public void testMismaRevendedora() {
+
+        assertSame("Las cuentas son diferentes", revCuenta, rev3);
+    }
+
+    @Test(timeout = 60)
+    public void testPagoDemorado() {
+
+        revCuenta.PagoDemorado(100);
+    }
 }
